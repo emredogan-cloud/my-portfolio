@@ -2,7 +2,7 @@
 
 **Branch:** `feat/v4-phase5-experimental-foundation`
 **Phase:** V6 Phase 14 — Work Surfaces · Sub-PR 14.2
-**Scope:** Per-project bespoke compositional moves on the project detail page (`/projects/[slug]`) — keep the page structure parametric, but make hero, tech stack, overview, and gallery feel bespoke per project so VCA / FormAI / PawDoc / Aevum no longer read as "text + chips + images" while CWH stays visually identical at its bespoke surfaces (AWS topology, IAM sandbox, Pro CTA). Audit § 5.3. Flag-gated by `NEXT_PUBLIC_V6_PROJECT_DETAIL`; default OFF preserves the V5 detail layout verbatim. Default ON activates: hero pull-quote, 2-col tech-stack category layout, margin-tick'd Q&A overview, stacked editorial gallery sequence, and consolidates `ProductionMetrics` pills into V6 11.2 vocabulary (no amber).
+**Scope:** Per-project bespoke compositional moves on the project detail page (`/projects/[slug]`) — keep the page structure parametric, but make hero, tech stack, overview, and gallery feel bespoke per project so VCA / FormAI / Pet Triage / Aevum no longer read as "text + chips + images" while CWH stays visually identical at its bespoke surfaces (AWS topology, IAM sandbox, Pro CTA). Audit § 5.3. Flag-gated by `NEXT_PUBLIC_V6_PROJECT_DETAIL`; default OFF preserves the V5 detail layout verbatim. Default ON activates: hero pull-quote, 2-col tech-stack category layout, margin-tick'd Q&A overview, stacked editorial gallery sequence, and consolidates `ProductionMetrics` pills into V6 11.2 vocabulary (no amber).
 
 ---
 
@@ -178,7 +178,7 @@ For projects with fewer than 4 images:
 - 2 images → lead + small below (full-width to avoid orphan).
 - 3 images → lead + 2 small side-by-side.
 
-For the current data: CWH has 2 images (lead + small); FormAI has 4 images (lead + 2 small + final); VCA has 2 logos (lead + small); PawDoc + Aevum have 0 images (gallery section omitted).
+For the current data: CWH has 2 images (lead + small); FormAI has 4 images (lead + 2 small + final); VCA has 2 logos (lead + small); Pet Triage + Aevum have 0 images (gallery section omitted).
 
 ### 3.7 ProductionMetrics pill consolidation
 
@@ -217,7 +217,7 @@ The CWH page reads identically through the four bespoke surfaces. The V6 changes
 
 ### 3.9 Non-CWH pages gain the bespoke composition without backfill
 
-For VCA / FormAI / PawDoc / Aevum the V6 detail layout activates all four parametric improvements (pull-quote, stack-by-category, overview Q&A, gallery sequence) — every project has a `pullQuote`, `stackByCategory`, and `overviewSections` in the data file post-14.2.
+For VCA / FormAI / Pet Triage / Aevum the V6 detail layout activates all four parametric improvements (pull-quote, stack-by-category, overview Q&A, gallery sequence) — every project has a `pullQuote`, `stackByCategory`, and `overviewSections` in the data file post-14.2.
 
 The CWH-only blocks (Production Metrics, AWS Topology, Sandbox, Pro CTA) remain hidden behind the `slug === "aws-waste-hunter"` guard. Non-CWH projects don't render those.
 
@@ -299,7 +299,7 @@ Per-project categorisation reveals project posture:
 - CWH: 6 categories (full-stack production SaaS).
 - VCA: 5 categories (similar shape, smaller surface).
 - FormAI: 5 categories (Mobile + On-Device AI + Backend + Identity + Observability) — distinctly mobile-first.
-- PawDoc / Aevum: 3 categories (Mobile + Backend + AI) — concept-phase, smaller surface.
+- Pet Triage / Aevum: 3 categories (Mobile + Backend + AI) — concept-phase, smaller surface.
 
 The categorisation itself is the signal.
 
@@ -508,7 +508,7 @@ LCP element is the H1 title — same as V5. Server-rendered, first paint. No asy
 | Gate | Result |
 |------|--------|
 | CWH page visually identical at AWS topology + sandbox positions | ✅ V6 detail layout preserves DOM order: Hero → Tech Stack → ProductionMetrics → AWS Topology → CWHSandbox → CwhProCta → Overview → Gallery. The four CWH-bespoke surfaces are byte-identical to V5; only `ProductionMetrics`'s pill consumption changed (V6 11.2 vocab swap). |
-| VCA / FormAI / PawDoc / Aevum pages no longer feel "skeleton" — bespoke composition fills | ✅ All 5 projects have curated `pullQuote`, `stackByCategory` (3–6 categories each), and `overviewSections` (3 entries each: Why / How / Trade-offs). The V6 detail layout activates pull-quote + StackByCategory + Q&A + GallerySequence for every project. |
+| VCA / FormAI / Pet Triage / Aevum pages no longer feel "skeleton" — bespoke composition fills | ✅ All 5 projects have curated `pullQuote`, `stackByCategory` (3–6 categories each), and `overviewSections` (3 entries each: Why / How / Trade-offs). The V6 detail layout activates pull-quote + StackByCategory + Q&A + GallerySequence for every project. |
 | Tech-stack categories work without backfill in data file (graceful fallback to flat chips) | ✅ `V6ProjectDetailPage` conditionally renders `<StackByCategory>` when `project.stackByCategory` is truthy; otherwise falls back to the V5 flat-chip `<Pill kind="meta">` list. The Overview falls back the same way for `overviewSections`. |
 | `npx tsc --noEmit` | ✅ Clean. |
 | `npm run lint` | ✅ 24 pre-existing problems (22 errors, 2 warnings). Zero new errors from 14.2. |
@@ -522,7 +522,7 @@ LCP element is the H1 title — same as V5. Server-rendered, first paint. No asy
 
 ### 12.1 Risk: Pull-quote copy is hand-authored and may decay
 
-The five `pullQuote` strings are hand-curated. As the projects evolve (CWH's monetisation matures, FormAI ships, PawDoc starts triage validation), the pull-quote may drift from the project's current operating thesis.
+The five `pullQuote` strings are hand-curated. As the projects evolve (CWH's monetisation matures, FormAI ships, Pet Triage starts triage validation), the pull-quote may drift from the project's current operating thesis.
 
 **Mitigation:** the pull-quotes are designed to be timeless statements of the project's **why**, not its current state. "The scanner finds the waste; the model explains the fix; the customer ships the Terraform that closes the loop" is true of CWH whether it has 1 customer or 100. Future updates flow through `data/projects.ts` — a single file edit.
 
@@ -546,7 +546,7 @@ On `< md` viewports the cyan tick at the section top-left is hidden via `hidden 
 
 ### 12.5 Risk: GallerySequence rendering for 5+ images
 
-CWH has 2 images, VCA has 2, FormAI has 4. PawDoc + Aevum have 0. No current project has 5+ images. The component handles the case (`tail.length` slice), but it's untested in production data.
+CWH has 2 images, VCA has 2, FormAI has 4. Pet Triage + Aevum have 0. No current project has 5+ images. The component handles the case (`tail.length` slice), but it's untested in production data.
 
 **Mitigation:** the tail-rhythm logic is symmetric (small pair + optional full-width + remaining stacked), so the same editorial cadence carries through. If a future project adds 5+ images, the rendering is predictable. Acceptable risk.
 
@@ -645,7 +645,7 @@ For the operator's pre-deploy review:
 - [ ] `/projects/aws-waste-hunter` (flag on) — Gallery stacked sequence (lead + small below).
 - [ ] `/projects/vibing-coder-ai` (flag on) — full bespoke composition visible.
 - [ ] `/projects/sixpack-ai` (flag on) — full bespoke composition + 4-image stacked gallery.
-- [ ] `/projects/pawdoc` (flag on) — full bespoke composition (no gallery — 0 images).
+- [ ] `/projects/pet-triage` (flag on) — full bespoke composition (no gallery — 0 images).
 - [ ] `/projects/aevum` (flag on) — full bespoke composition (no gallery).
 - [ ] `/projects/aws-waste-hunter` (flag off) — V5 detail layout byte-identical.
 - [ ] `/projects/vibing-coder-ai` (flag off) — V5 skeleton layout returns.
@@ -690,7 +690,7 @@ Per V6 § 5.3 Phase 14 exit criteria:
 
 ## 19. Closing
 
-V6 Sub-PR 14.2 is **the project detail finally treating non-CWH pages as case studies, not skeletons**. The audit's "text + chips + images" framing for VCA / FormAI / PawDoc / Aevum closes: every project now carries a pull-quote, a categorised tech-stack spec sheet, a Q&A overview, and a stacked editorial gallery. CWH stays cinematic at its four bespoke surfaces (AWS topology, IAM sandbox, Pro CTA, Production Metrics) — byte-identical at those positions.
+V6 Sub-PR 14.2 is **the project detail finally treating non-CWH pages as case studies, not skeletons**. The audit's "text + chips + images" framing for VCA / FormAI / Pet Triage / Aevum closes: every project now carries a pull-quote, a categorised tech-stack spec sheet, a Q&A overview, and a stacked editorial gallery. CWH stays cinematic at its four bespoke surfaces (AWS topology, IAM sandbox, Pro CTA, Production Metrics) — byte-identical at those positions.
 
 The hub-to-detail expectation match — "case study" promised, "case study" delivered — is the load-bearing recruiter trust signal. Phase 14.1 closed the hub's hierarchy gap; Phase 14.2 closes the detail's depth gap. Together they make /work → /projects/<slug> a coherent narrative across all 5 projects.
 

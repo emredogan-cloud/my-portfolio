@@ -572,7 +572,7 @@ const STATIC_TOOLS = {
    */
   diffArchitectures: tool({
     description:
-      "Compare the architectural shape of two of Emre's projects. Reads tech stacks, status, and descriptions from the portfolio data and returns a structured diff: tech stacks unique to each, tech stacks in common, and status. Use when the visitor explicitly asks for a comparison — 'how does Cloud Waste Hunter differ from VibingCoderAI', 'compare these two projects'. Project ids must match the slugs at /projects/<id> (e.g. `aws-waste-hunter`, `vibing-coder-ai`, `sixpack-ai`, `pawdoc`, `aevum`). Returns `{ idA, idB, sharedTech, uniqueToA, uniqueToB, statusA, statusB }` or `{ error: 'not-found', missing: string[] }`. Lead with the unique-to-each lists; the shared list is supporting context.",
+      "Compare the architectural shape of two of Emre's projects. Reads tech stacks, status, and descriptions from the portfolio data and returns a structured diff: tech stacks unique to each, tech stacks in common, and status. Use when the visitor explicitly asks for a comparison — 'how does Cloud Waste Hunter differ from VibingCoderAI', 'compare these two projects'. Project ids must match the slugs at /projects/<id> (e.g. `aws-waste-hunter`, `vibing-coder-ai`, `sixpack-ai`, `aevum`). Returns `{ idA, idB, sharedTech, uniqueToA, uniqueToB, statusA, statusB }` or `{ error: 'not-found', missing: string[] }`. Lead with the unique-to-each lists; the shared list is supporting context.",
     inputSchema: z
       .object({
         idA: z

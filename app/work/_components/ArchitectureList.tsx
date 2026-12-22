@@ -2,9 +2,9 @@
  *  ArchitectureList — V6 Sub-PR 14.1
  *
  *  The Architecture composition of /work's mid block. Each of the
- *  five projects renders as a constellation strip (ProjectStrip)
- *  + walkthrough link. PawDoc + Aevum, which do not yet have
- *  shipped scroll-throughs, render with a "drafting" marker
+ *  four projects renders as a constellation strip (ProjectStrip)
+ *  + walkthrough link. Aevum, which does not yet have a
+ *  shipped scroll-through, renders with a "drafting" marker
  *  instead of an active walkthrough link — same posture as
  *  ArchitectureHubGrid's drafting modal in 6.1.
  *

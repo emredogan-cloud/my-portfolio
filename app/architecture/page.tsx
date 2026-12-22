@@ -8,7 +8,7 @@ import ArchitectureHubGrid, {
 export const metadata: Metadata = {
   title: "Architecture",
   description:
-    "Five production systems, five architectures. Scroll-through walkthroughs of Cloud Waste Hunter (serverless FinOps), VibingCoderAI (LLM agent infrastructure), and FormAI — Fitness Koçu (edge ML on mobile). PawDoc and Aevum architectures in development.",
+    "Four production systems, four architectures. Scroll-through walkthroughs of Cloud Waste Hunter (serverless FinOps), VibingCoderAI (LLM agent infrastructure), and FormAI — Fitness Koçu (edge ML on mobile). Aevum architecture in development.",
 };
 
 const ENTRIES: readonly HubEntry[] = [
@@ -38,15 +38,6 @@ const ENTRIES: readonly HubEntry[] = [
       "Real-time pose detection at 30 fps on the device's NPU. The best cloud architecture is sometimes knowing when not to use the cloud.",
     stack: ["Flutter 3.22", "Google ML Kit", "Supabase", "RevenueCat"],
     state: "ready",
-  },
-  {
-    slug: "pawdoc",
-    eyebrow: "Multimodal Pet Triage",
-    title: "PawDoc",
-    tagline:
-      "Computer vision + multimodal LLM scoring assessing pet symptoms against a structured veterinary triage framework. Built around 'monitor at home' vs 'go to the clinic now'.",
-    stack: ["React Native", "Computer Vision", "Multimodal AI", "Node.js"],
-    state: "in-development",
   },
   {
     slug: "aevum",
@@ -108,16 +99,15 @@ export default function ArchitectureHubPage() {
             Architecture
           </p>
           <h1 className="text-5xl md:text-7xl font-semibold tracking-[-0.04em] leading-[0.95] text-primary">
-            Five systems.
+            Four systems.
             <br />
-            Five architectures.
+            Four architectures.
           </h1>
           <p className="text-tertiary text-lg leading-relaxed">
             Pick a project to walk through. Each one is a different
             discipline — serverless cloud, an LLM agent stack, edge ML
-            on mobile, multimodal triage, eldercare coordination. The
-            top three carry full scroll-throughs today; PawDoc and
-            Aevum are drafting.
+            on mobile, eldercare coordination. The top three carry full
+            scroll-throughs today; Aevum is drafting.
           </p>
         </header>
 

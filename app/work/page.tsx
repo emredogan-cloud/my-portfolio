@@ -18,7 +18,7 @@ import WorkReadingMode from "./_components/WorkReadingMode";
 export const metadata: Metadata = {
   title: "Work — Emre Doğan",
   description:
-    "Five production systems, five architectures. Cloud Waste Hunter (FinOps SaaS on AWS), VibingCoderAI (LLM agent infrastructure), FormAI (edge ML on mobile), PawDoc (multimodal pet triage), Aevum (eldercare coordination). Switch between Outcomes and Architecture reading modes.",
+    "Four production systems, four architectures. Cloud Waste Hunter (FinOps SaaS on AWS), VibingCoderAI (LLM agent infrastructure), FormAI (edge ML on mobile), Aevum (eldercare coordination). Switch between Outcomes and Architecture reading modes.",
 };
 
 /* ──────────────────────────────────────────────────────────────
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
  *    1. LEAD BLOCK — flagship CWH treatment on the left
  *       (large title, state-live pill, 64×64 topology glyph
  *       derived from HeroTopologyData, paragraph, two CTAs);
- *       4-row mono list of the other projects on the right.
+ *       3-row mono list of the other projects on the right.
  *       Communicates hierarchy in the first viewport — CWH
- *       reads as the production load-bearer, the other 4 as
+ *       reads as the production load-bearer, the other 3 as
  *       the orbit.
  *
  *    2. READING-MODE TOGGLE (Outcomes / Architecture) — single
@@ -100,13 +100,13 @@ export default function WorkPage() {
             Work
           </span>
           <h1 className="text-5xl md:text-7xl font-semibold tracking-[-0.04em] leading-[0.95] text-primary mt-5">
-            Five systems.
+            Four systems.
             <br />
             <span className="text-tertiary">One operator.</span>
           </h1>
           <p className="mt-8 text-secondary text-base md:text-lg max-w-2xl leading-relaxed">
             Production-grade SaaS, AI agent infrastructure, edge ML on
-            mobile, and two systems in draft. Read for outcomes — what
+            mobile, and one system in draft. Read for outcomes — what
             shipped, where it lives, what it does — or read for
             architecture — what the topology looks like and how to walk
             it.
@@ -115,7 +115,7 @@ export default function WorkPage() {
 
         {/* ───────── LEAD BLOCK ─────────
             Left half: flagship CWH treatment. Right half: vertical
-            mono list of the other four projects. Mobile: stacks
+            mono list of the other three projects. Mobile: stacks
             CWH first, list below.
 
             The flagship treatment is intentionally distinct from

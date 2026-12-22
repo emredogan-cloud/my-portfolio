@@ -2,7 +2,7 @@
  *  OutcomesList — V6 Sub-PR 14.1
  *
  *  The Outcomes composition of /work's mid block. Each of the
- *  five projects renders as a wide editorial row: index + status,
+ *  four projects renders as a wide editorial row: index + status,
  *  title, blurb, the representative metric, and the visit / GitHub
  *  CTAs when present.
  *

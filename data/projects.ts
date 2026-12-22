@@ -1,7 +1,7 @@
 /* ──────────────────────────────────────────────────────────────
  *  data/projects.ts — V5 baseline + V6 14.2 bespoke fields
  *
- *  The five projects' canonical record. V5's core shape (id, title,
+ *  The four projects' canonical record. V5's core shape (id, title,
  *  descriptions, techStack, urls, images, status) is preserved
  *  byte-identical. V6 Sub-PR 14.2 adds three optional bespoke
  *  fields the new /projects/[slug] composition consumes when the
@@ -286,58 +286,6 @@ The app store optimisation system is a separate React + Vite toolchain that gene
       {
         label: "Trade-offs",
         body: "On-device ML caps the model size. Joint-angle heuristics are coarser than server-side pose-grading; for the rep-counting + form-cue use case, they're sufficient. The store-listing optimisation toolchain is a separate React + Vite codebase — would have been cleaner integrated, but the build cycles for app store screenshots are completely different from the Flutter dev loop.",
-      },
-    ],
-  },
-  {
-    id: "pawdoc",
-    title: "PawDoc",
-    shortDescription:
-      "AI-powered pet health triage app that uses computer vision to assess symptoms and guide emergency care decisions.",
-    detailedDescription: `PawDoc addresses a high-stakes gap in pet ownership: knowing when a symptom is a true emergency versus a manageable condition that can wait for a routine appointment.
-
-The application uses multimodal AI to analyse user-submitted photos and symptom descriptions against a structured veterinary triage framework. The output is a prioritised action recommendation — from "monitor at home" to "go to an emergency clinic now" — along with an explanation grounded in observable signs rather than speculation.
-
-The target market is the 170M US pet-owning households, 72% of which report treating pets as family members and demonstrating a strong willingness to pay for health guidance. The platform is designed around three user archetypes: the First-Time Pet Owner (high anxiety, needs reassurance), the Busy Professional (wants fast decisions), and the Budget-Conscious Owner (wants to avoid unnecessary vet bills).
-
-The product roadmap covers a symptom checker (MVP), integration with telemedicine vet consultations (Phase 2), and a health record + vaccination reminder system (Phase 3). Monetisation is subscription-based at $8–$12/month for standard access with a Pro tier unlocking unlimited photo analysis and direct vet chat.`,
-    techStack: [
-      "React Native",
-      "TypeScript",
-      "Computer Vision",
-      "Multimodal AI",
-      "Node.js",
-    ],
-    images: [],
-    status: "planning",
-    pullQuote:
-      "\"Monitor at home\" or \"go to the clinic now.\" The triage framework is the moat — the AI is the surface.",
-    stackByCategory: [
-      {
-        category: "Mobile",
-        items: ["React Native", "TypeScript"],
-      },
-      {
-        category: "Backend",
-        items: ["Node.js"],
-      },
-      {
-        category: "AI",
-        items: ["Computer Vision", "Multimodal AI"],
-      },
-    ],
-    overviewSections: [
-      {
-        label: "Why",
-        body: "Pet owners search symptoms at midnight, find Reddit threads of varying quality, and either panic-drive to an ER or wait too long. The willingness to pay for a calm, structured, evidence-grounded triage opinion is high — and the addressable market (170M US pet households, 72% treating pets as family) is real.",
-      },
-      {
-        label: "How",
-        body: "Multimodal AI reads photos + symptom descriptions and scores them against a structured veterinary triage framework. The output is a prioritised action recommendation — \"monitor at home\" / \"book a routine appointment\" / \"go to an emergency clinic now\" — explained in terms of observable signs, not speculation. Three user archetypes — First-Time Pet Owner (anxious), Busy Professional (decision-driven), Budget-Conscious Owner (cost-aware) — shape the prompt and the response framing.",
-      },
-      {
-        label: "Trade-offs",
-        body: "Liability is the central trade-off. The triage framework defaults conservative — the cost of a false-negative (\"monitor at home\" when the pet needs the ER) dwarfs the cost of a false-positive. Real telemedicine integration (Phase 2) requires veterinary licensing infrastructure we don't yet have. The roadmap is intentionally staged: ship the symptom checker first, validate willingness to pay, then layer the regulated surfaces.",
       },
     ],
   },

@@ -7,7 +7,7 @@
  *   Ring 2 (middle): focus areas (Cloud Architecture, FinOps, AI Systems, …)
  *   Ring 3 (outer):  tech stack vocabulary (AWS, Bedrock, Terraform, …)
  *
- * Edges are deliberately sparse: center→project (5), project→focus
+ * Edges are deliberately sparse: center→project (4), project→focus
  * (selective), focus→tech (selective). A fully-connected graph would
  * read as a hairball; the chosen edges trace the actual "how does
  * this project use these technologies" path that a reader can follow
@@ -56,11 +56,11 @@ export const NODE_R = {
 
 /* ── Nodes ───────────────────────────────────────────────────────── */
 
-/* Ring 1 — Projects (5, evenly spaced starting at -90° = top).
+/* Ring 1 — Projects (4, evenly spaced starting at -90° = top).
  *
  * Order chosen so the shipped flagship (CWH) anchors the top of the
- * ring; building projects orbit east + south-east; planning projects
- * fill west + south-west. Visually, a reader's eye lands first on
+ * ring; building projects orbit east + south; the planning project
+ * sits west. Visually, a reader's eye lands first on
  * the project closest to "done", then sweeps outward. */
 const PROJECTS: readonly HeroNode[] = [
   {
@@ -75,7 +75,7 @@ const PROJECTS: readonly HeroNode[] = [
     id: "vibing-coder-ai",
     label: "VibingCoderAI",
     ring: "projects",
-    angleDeg: -18,
+    angleDeg: 0,
     blurb:
       "Live. Prompt-engineering-as-a-service. Next.js + AWS Lambda monorepo, Anthropic Claude API. vibingcoderai.com.",
   },
@@ -83,23 +83,15 @@ const PROJECTS: readonly HeroNode[] = [
     id: "formai",
     label: "FormAI",
     ring: "projects",
-    angleDeg: 54,
+    angleDeg: 90,
     blurb:
       "Building. Flutter native fitness coach — real-time pose detection via Google ML Kit, Supabase + RevenueCat.",
-  },
-  {
-    id: "pawdoc",
-    label: "PawDoc",
-    ring: "projects",
-    angleDeg: 126,
-    blurb:
-      "Development started. AI pet-health triage — computer vision + multimodal AI against a structured triage framework.",
   },
   {
     id: "aevum",
     label: "Aevum",
     ring: "projects",
-    angleDeg: 198,
+    angleDeg: 180,
     blurb:
       "Concept phase. AI eldercare coordination platform — a unified OS for adult children managing aging parents.",
   },
@@ -168,7 +160,6 @@ const PROJECT_FOCUS_EDGES: readonly HeroEdge[] = [
   { from: "vibing-coder-ai", to: "fullstack"  },
   { from: "formai",          to: "mobile"     },
   { from: "formai",          to: "ai-systems" },
-  { from: "pawdoc",          to: "ai-systems" },
   { from: "aevum",           to: "fullstack"  },
 ];
 

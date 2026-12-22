@@ -26,7 +26,7 @@
  *     at any zoom
  *
  * What's homepage-specific (preserved identity):
- *   - 24 nodes (1 centre + 5 projects + 6 focus + 12 tech) instead of
+ *   - 23 nodes (1 centre + 4 projects + 6 focus + 12 tech) instead of
  *     CWH's 12 single-ring nodes — the homepage constellation hierarchy
  *   - Per-ring radii + per-ring sphere sizes so the orbits read as
  *     tiered (projects → focus → tech)
@@ -312,7 +312,7 @@ function Scene({ reducedMotion, onHover, hoveredId }: SceneProps) {
 
   useFrame(() => {
     if (reducedMotion || !groupRef.current) return;
-    /* Slightly slower than CWH (0.001) because we have 24 nodes vs
+    /* Slightly slower than CWH (0.001) because we have 23 nodes vs
      * 12 — too fast and the labels become unreadable. 0.0007 rad/frame
      * ≈ one full rotation every 150 seconds at 60fps. */
     groupRef.current.rotation.y += 0.0007;

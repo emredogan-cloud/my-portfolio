@@ -73,7 +73,7 @@ Bu listedeki her şey, platformun "kişisel portföy" kategorisinde sınıfland�
 
 1. **Anasayfa hâlâ tek bir brochure narrative**: `app/page.tsx` → Hero → MetricsRow → AboutSection → LiveGitHubFeed → BentoSection. Visitor scroll yapar, okur, çıkar. Bu pattern 2019'dan beri standart.
 2. **`/architecture` sayfalar statik okuma**: 4 farklı route (`/architecture`, `/architecture/cloud-waste-hunter`, `/architecture/sixpack-ai`, `/architecture/vibing-coder-ai`) ama visitor sadece **bakar** — etkileşim yok, simülasyon yok, kendi datasını yükleyip karşılaştırma yok.
-3. **`/projects/[slug]` klasik showcase**: `data/projects.ts`'den 5 proje (aws-waste-hunter shipped, vibing-coder-ai building, sixpack-ai building, pawdoc planning, aevum planning). Pattern: cover image + tech stack + detailed description. Bu klasik portföy CMS.
+3. **`/projects/[slug]` klasik showcase**: `data/projects.ts`'den 5 proje (aws-waste-hunter shipped, vibing-coder-ai building, sixpack-ai building, pet-triage planning, aevum planning). Pattern: cover image + tech stack + detailed description. Bu klasik portföy CMS.
 4. **`/notes` 3 makale**: yayın motoru değil, kasıtlı sınırlı içerik. Üç başlık ile bir blog değil bir teaser.
 5. **`/pro` pricing sayfası kanıtsız**: `LiveCustomerCounter` `paying_customers > 0` olana kadar görünmez. Bugün muhtemelen 0. "Trusted by N engineers" yok.
 6. **Visitor platformdan bir şey GÖTÜRMEZ**: download edilebilir bir template, install edilebilir bir CLI, kullanılabilir bir dataset, çağrılabilir bir public API yok. Tek istisna: `lumina-chat` npm package — ama bu da henüz publish edilmemiş.

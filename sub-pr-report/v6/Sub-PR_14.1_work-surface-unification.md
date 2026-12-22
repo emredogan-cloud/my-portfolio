@@ -86,7 +86,7 @@ Polar layout, derived geometry, no per-project hand-curation. If the hero conste
 
 ### 3.4 ProjectStrip — horizontal SVG per project
 
-`ProjectStrip.tsx` accepts a `topologyId` (the project's HeroNode id: `cwh` / `vibing-coder-ai` / `formai` / `pawdoc` / `aevum`) and renders a horizontal 360 × 96 SVG showing the project's connected subgraph:
+`ProjectStrip.tsx` accepts a `topologyId` (the project's HeroNode id: `cwh` / `vibing-coder-ai` / `formai` / `pet-triage` / `aevum`) and renders a horizontal 360 × 96 SVG showing the project's connected subgraph:
 
 - Column 1 (x=36): project center node + uppercase label below.
 - Column 2 (x=168): focus nodes (cloud-arch, ai-systems, mobile, etc.) with inline mono lowercase labels.
@@ -94,7 +94,7 @@ Polar layout, derived geometry, no per-project hand-curation. If the hero conste
 
 Edges from center → focus draw at higher opacity (0.40); focus → tech draw faded (0.18). Same depth-hierarchy as the homepage hero scene's 3D edge styling.
 
-For projects with empty subgraphs (PawDoc has only one focus edge), the strip degrades cleanly — the geometry algorithms handle 0-, 1-, or N-node columns without breaking layout.
+For projects with empty subgraphs (Pet Triage has only one focus edge), the strip degrades cleanly — the geometry algorithms handle 0-, 1-, or N-node columns without breaking layout.
 
 ### 3.5 Reading-mode toggle is pure client-side state
 
@@ -137,11 +137,11 @@ The Outcomes and Architecture compositions intentionally share the same vertical
 
 The two compositions share the index + state pill + title vocabulary, swap the paragraph for a strip (or vice versa), and use the same hairline-rule separators between rows. The toggle becomes a content-shape switch, not a layout-shape switch — which makes the toggle feel like a reading-mode change, not a different page.
 
-### 3.9 PawDoc + Aevum — drafting-walkthrough posture preserved
+### 3.9 Pet Triage + Aevum — drafting-walkthrough posture preserved
 
-`/architecture` already treats PawDoc + Aevum as "drafting" — clicking those cards opens a modal saying "Architecture design is currently being drafted." For /work's Architecture mode, the spec ("Read the walkthrough →" link) only applies to ready walkthroughs.
+`/architecture` already treats Pet Triage + Aevum as "drafting" — clicking those cards opens a modal saying "Architecture design is currently being drafted." For /work's Architecture mode, the spec ("Read the walkthrough →" link) only applies to ready walkthroughs.
 
-In `WorkEntry`, the `architectureSlug` field is `string | null`. When `null`, ArchitectureList renders a quiet "Walkthrough drafting" line instead of an active link. Visitors clicking the PawDoc / Aevum row still get the constellation strip and the one-line summary; they just don't get a broken link to a non-existent scroll story.
+In `WorkEntry`, the `architectureSlug` field is `string | null`. When `null`, ArchitectureList renders a quiet "Walkthrough drafting" line instead of an active link. Visitors clicking the Pet Triage / Aevum row still get the constellation strip and the one-line summary; they just don't get a broken link to a non-existent scroll story.
 
 ### 3.10 Single source of truth for /work entries
 
@@ -177,7 +177,7 @@ Per the spec's red lines + the V6 § 1.5 RED LINE discipline:
 | `app/work/page.tsx` | 244 | Server Component. Lead block (CWH flagship left + 4-row mono list right) + WorkReadingMode mid block + "How I work" closer. Flag-gated by `NEXT_PUBLIC_V6_WORK_HUB`. |
 | `app/work/_components/WorkReadingMode.tsx` | 99 | Client component. Manages Outcomes/Architecture toggle state; reads URL hash on mount via deferred rAF callback. |
 | `app/work/_components/OutcomesList.tsx` | 110 | Server Component. Renders 5 projects as wide editorial rows with blurb + metric + CTAs. Inlines a small GitHubIcon SVG. |
-| `app/work/_components/ArchitectureList.tsx` | 92 | Server Component. Renders 5 projects as left-rail metadata + right-side ProjectStrip SVG, with walkthrough links (or "drafting" markers for PawDoc/Aevum). |
+| `app/work/_components/ArchitectureList.tsx` | 92 | Server Component. Renders 5 projects as left-rail metadata + right-side ProjectStrip SVG, with walkthrough links (or "drafting" markers for Pet Triage/Aevum). |
 | `app/work/_components/ProjectStrip.tsx` | 145 | Server Component. Per-project horizontal SVG constellation strip; derives subgraph from HeroTopologyData. |
 | `app/work/_components/CwhFlagshipGlyph.tsx` | 134 | Server Component. 64 × 64 CWH-centered mini-constellation; derives 2-ring subgraph from HeroTopologyData. |
 | `app/work/_data/work-entries.ts` | 117 | Single source of truth: 5 `WorkEntry` records — project slugs, architecture slugs, topology ids, blurbs, metrics, states. |
@@ -463,9 +463,9 @@ When the flag is on, the Work label highlights on three different routes. Visito
 
 **Mitigation:** the `matches` array uses prefix matching, so /projects-archive (hypothetical) would NOT highlight Work. Edge case is theoretical.
 
-### 12.6 Risk: PawDoc / Aevum "Walkthrough drafting" text reads as roadmap copy
+### 12.6 Risk: Pet Triage / Aevum "Walkthrough drafting" text reads as roadmap copy
 
-In Architecture mode, PawDoc + Aevum show "Walkthrough drafting" instead of an active link. A visitor unfamiliar with the V5 /architecture surface may read this as a typo or unfinished page.
+In Architecture mode, Pet Triage + Aevum show "Walkthrough drafting" instead of an active link. A visitor unfamiliar with the V5 /architecture surface may read this as a typo or unfinished page.
 
 **Mitigation:** the surrounding context (state pill "Planning", small constellation strip) signals "this project isn't shipped yet." The "Walkthrough drafting" line is intentional editorial copy, matching the V5 modal's "Architecture design is currently being drafted" language. Future polish opportunity if recruiter feedback says it reads ambiguously.
 

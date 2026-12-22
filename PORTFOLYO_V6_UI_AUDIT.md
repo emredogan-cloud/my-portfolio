@@ -663,7 +663,7 @@ The hub should advertise the depth.
 🟠 **Drag.**
 
 `app/architecture/page.tsx` uses `ArchitectureHubGrid` to render 5
-entries (CWH / VCA / FormAI / PawDoc / Aevum). State pills:
+entries (CWH / VCA / FormAI / Pet Triage / Aevum). State pills:
 `ready` / `in-development` / `concept`.
 
 The hero is correctly cinematic: "Five systems. / Five

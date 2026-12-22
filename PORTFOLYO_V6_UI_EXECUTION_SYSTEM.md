@@ -891,7 +891,7 @@ anchor map). New `app/work/_components/ProjectStrip.tsx`.
 
 **Audit ref:** § 5.3.
 
-**The problem:** CWH detail is rich; VCA + FormAI + PawDoc + Aevum
+**The problem:** CWH detail is rich; VCA + FormAI + Pet Triage + Aevum
 are text + chips + images.
 
 **The fix:** Per-project bespoke compositional moves while keeping
