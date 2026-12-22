@@ -412,7 +412,7 @@ Grid:
 
 Ek sorunlar:
 - Proje checklist madde sayıları: **4 / 3 / 3** — asimetri (CWH 4, VCAI 3, SixPack 3)
-- `data/projects.ts`'de **5 proje** var, ama bentosa sadece 3 sığıyor (Pawdoc ve Aevum dışarıda)
+- `data/projects.ts`'de **5 proje** var, ama bentosa sadece 3 sığıyor (Pet Triage ve Aevum dışarıda)
 - Veri ve render arasında manuel kürasyon var (`PROJECTS` constanti `BentoSection.tsx:21` içinde **hardcoded**)
 
 **Düzeltme önerileri:**

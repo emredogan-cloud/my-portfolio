@@ -18,7 +18,7 @@ import Pill, { type PillKind } from "@/components/ui/Pill";
  *                                  routing to a 404.
  *
  * The "ready" cards keep the cyan hover ring + "Walk through →"
- * affordance from the prior server-only version. The two
+ * affordance from the prior server-only version. The
  * "drafting" cards swap that affordance for a status badge —
  * "Development Started" or "Concept Phase" — and explain on tap
  * that the full scroll story isn't ready yet.
@@ -119,7 +119,7 @@ function ReadyCard({ entry }: { entry: HubEntry }) {
   );
 }
 
-/* ── Drafting card (PawDoc / Aevum) ─────────────────────────────── */
+/* ── Drafting card (Aevum) ──────────────────────────────────────── */
 
 function DraftingCard({
   entry,

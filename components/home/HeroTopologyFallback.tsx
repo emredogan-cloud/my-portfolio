@@ -12,7 +12,7 @@
  * projection of the same node positions, no 3D bundle, tap-to-reveal
  * caption inline below the diagram. The only differences vs CWH's
  * fallback are:
- *   - 24 nodes across 3 rings (vs CWH's 12 on 1 ring)
+ *   - 23 nodes across 3 rings (vs CWH's 12 on 1 ring)
  *   - Per-ring radius + node-radius + label-size tiering
  *   - Edge tier colouring matches the 3D scene's depth hierarchy
  *

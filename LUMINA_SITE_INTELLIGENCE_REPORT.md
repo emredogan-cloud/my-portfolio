@@ -146,7 +146,6 @@ Each project: title, slug, status, URL, one-sentence description. Lumina sees th
 - Cloud Waste Hunter (`aws-waste-hunter`, status: shipped) — /projects/aws-waste-hunter
 - VibingCoderAI (`vibing-coder-ai`, status: building) — /projects/vibing-coder-ai
 - FormAI - Fitness Koçu (`sixpack-ai`, status: building) — /projects/sixpack-ai
-- PawDoc (`pawdoc`, status: planning) — /projects/pawdoc
 - Aevum (`aevum`, status: planning) — /projects/aevum
 
 For depth, `getProjectDetails(projectId)` returns the full case-study record.

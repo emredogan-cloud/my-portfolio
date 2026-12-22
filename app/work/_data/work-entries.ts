@@ -1,7 +1,7 @@
 /* ──────────────────────────────────────────────────────────────
  *  /work — V6 Sub-PR 14.1
  *
- *  Hand-curated work entries — the 5 projects, ordered by
+ *  Hand-curated work entries — the 4 projects, ordered by
  *  flagship → live → building → planning. Each entry carries the
  *  identifiers needed to address the project from the unified
  *  /work surface: the project slug for /projects detail, the
@@ -27,16 +27,16 @@ export interface WorkEntry {
    * Architecture slug matching `app/architecture/{slug}` directory
    * (may differ from project slug — CWH uses `cloud-waste-hunter`,
    * project id is `aws-waste-hunter`). `null` when no walkthrough
-   * has shipped yet (PawDoc / Aevum).
+   * has shipped yet (Aevum).
    */
   architectureSlug: string | null;
   /**
    * Topology key — the project node id inside HeroTopologyData
-   * (`cwh`, `vibing-coder-ai`, `formai`, `pawdoc`, `aevum`). Used
+   * (`cwh`, `vibing-coder-ai`, `formai`, `aevum`). Used
    * by ProjectStrip to derive the constellation subgraph.
    */
   topologyId: string;
-  /** Display index — "01" through "05", flagship → planning. */
+  /** Display index — "01" through "04", flagship → planning. */
   index: string;
   title: string;
   /** Single-line summary, shown in the lead-block flagship + mono list. */
@@ -66,7 +66,7 @@ export const STATE_LABEL: Record<WorkState, string> = {
 };
 
 /* Flagship first — order matters: 14.1's lead block puts entries[0]
-   in the CWH treatment, entries[1..4] as the right-hand mono list. */
+   in the CWH treatment, entries[1..3] as the right-hand mono list. */
 export const WORK_ENTRIES: readonly WorkEntry[] = [
   {
     projectSlug: "aws-waste-hunter",
@@ -111,23 +111,10 @@ export const WORK_ENTRIES: readonly WorkEntry[] = [
     state: "building",
   },
   {
-    projectSlug: "pawdoc",
-    architectureSlug: null,
-    topologyId: "pawdoc",
-    index: "04",
-    title: "PawDoc",
-    oneLine:
-      "AI pet-health triage — computer vision + multimodal LLM scoring against a structured veterinary framework.",
-    outcome:
-      "Multimodal model reads photos + symptom descriptions against a structured triage framework. Output is a prioritised recommendation grounded in observable signs — \"monitor at home\" vs \"go to the clinic now\".",
-    metric: "Development started · walkthrough drafting",
-    state: "planning",
-  },
-  {
     projectSlug: "aevum",
     architectureSlug: null,
     topologyId: "aevum",
-    index: "05",
+    index: "04",
     title: "Aevum",
     oneLine:
       "Eldercare OS — unified dashboard for adult children managing aging parents. One AI-generated daily briefing.",

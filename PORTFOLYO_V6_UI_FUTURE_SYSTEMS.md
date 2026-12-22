@@ -248,7 +248,7 @@ specificity. Each project carries a calibrated aura:
 - `cloud-waste-hunter` → cooler + focused + precise
 - `vibing-coder-ai` → slightly warmer + analytical + clear
 - `sixpack-ai` → warmer + curious + spatial
-- `pawdoc` → warmer-still + tender (when content lands)
+- `pet-triage` → warmer-still + tender (when content lands)
 - `aevum` → calm + warm (when content lands)
 
 **Inheritance:** Aura registry (Phase 11).

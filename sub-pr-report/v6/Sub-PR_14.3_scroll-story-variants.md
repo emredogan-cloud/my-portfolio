@@ -414,7 +414,7 @@ On a 320 px viewport (smallest target) the phone frame is ~220 px wide (full wid
 
 ### 13.4 Risk: Variant selection mismatch for a future project
 
-If a future project (e.g. PawDoc, Aevum) ships an architecture scroll-story, the operator must consciously choose a variant. The default (wide-text) is safe for any project; choosing wide-illustration or phone-frame requires the project to benefit from that specific framing.
+If a future project (e.g. Pet Triage, Aevum) ships an architecture scroll-story, the operator must consciously choose a variant. The default (wide-text) is safe for any project; choosing wide-illustration or phone-frame requires the project to benefit from that specific framing.
 
 **Mitigation:** documented in the spec ref + this report. The variant choice is a per-project editorial decision, not a default behaviour. Future projects ship with `wide-text` unless explicitly elevated.
 
